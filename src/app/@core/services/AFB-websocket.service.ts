@@ -313,12 +313,30 @@ export class AFBWebSocketService {
     }
 
     private _getStdInfo(api: string, data: any) {
+        var info;
         switch (data.$schema) {
         case 'afb-api-info/v2':
-            return this._infoV2toStdInfo(api, data);
+            info = this._infoV2toStdInfo(api, data);
+            break;
         default:
-            return data;
+            info = data;
+            break;
         }
+        return this._normalizeStdInfo(info);
+    }
+
+    private _normalizeStdInfo(info: any) {
+        return this._normalizeStdInfoSamples(info);
+    }
+
+    private _normalizeStdInfoSamples(info: any) {
+        info.groups.forEach(group => {
+            group.verbs.forEach(verb => {
+                if (verb.sample !== undefined && !Array.isArray(verb.sample))
+                    verb.sample = new Array(verb.sample);
+            });
+        });
+	return info;
     }
 
     private _infoV2toStdInfo(api: string, data: any) {
