@@ -234,7 +234,7 @@ export class AFBWebSocketService {
                 data.forEach(api => {
                     tasks$.push(this.Send(api, 'info', {}).pipe(
                         map(e => {
-							let [ rc, values ] = e;
+                            let [ rc, values ] = e;
                             if (rc >= 0 && values && values[0]) {
                                 let info = this._getStdInfo(api, values[0]);
                                 return { 'api': api, 'info': info };
