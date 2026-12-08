@@ -352,7 +352,7 @@ export class AFBWebSocketService {
         data.verbs.forEach(verb => {
             if (typeof verb == "string") {
                 var desc : any = { uid: verb, verb: verb };
-                add2group("default", desc));
+                add2group("default", desc);
             } else {
                 var desc : any = { uid: verb.name, verb: verb.name };
                 if (verb.info) desc.info = verb.info;
