@@ -5,6 +5,7 @@
     "module": "es2020",
     "esModuleInterop": true,
     "outDir": "./dist/out-tsc",
+    "rootDir": "./",
     "sourceMap": false,
     "declaration": false,
     "moduleResolution": "bundler",
