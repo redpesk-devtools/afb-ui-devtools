@@ -330,8 +330,8 @@ export class AFBWebSocketService {
     }
 
     private _normalizeStdInfoSamples(info: any) {
-        info.groups.forEach(group => {
-            group.verbs.forEach(verb => {
+        info.groups.forEach((group: any) => {
+            group.verbs.forEach((verb: any) => {
                 if (verb.sample !== undefined && !Array.isArray(verb.sample))
                     verb.sample = new Array(verb.sample);
             });
@@ -342,14 +342,14 @@ export class AFBWebSocketService {
     private _infoV2toStdInfo(api: string, data: any) {
         var result : any = { metadata: { uid: api } };
         var groups = data.groups || {};
-        function add2group(gname, vdesc) {
+        function add2group(gname: string, vdesc: any) {
             if (!groups[gname]) groups[gname] = { uid: gname };
             if (!groups[gname].verbs) groups[gname].verbs = [];
             groups[gname].verbs.push(vdesc);
         }
         if (data.info) result.metadata.info = data.info;
         if (data.version) result.metadata.version = data.version;
-        data.verbs.forEach(verb => {
+        data.verbs.forEach((verb: any) => {
             if (typeof verb == "string") {
                 var desc : any = { uid: verb, verb: verb };
                 add2group("default", desc);
@@ -360,7 +360,7 @@ export class AFBWebSocketService {
                 if (verb.description) desc.usage = verb.description;
                 var t = verb.groups || "default";
                 if (!(t instanceof Array)) t = [ t ];
-                t.forEach(gname => add2group(gname, desc));
+                t.forEach((gname: string) => add2group(gname, desc));
             }
         });
         result.groups = Object.entries(groups).map(x => x[1]);
