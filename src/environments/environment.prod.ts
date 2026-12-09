@@ -5,5 +5,5 @@
  */
 export const environment = {
   production: true,
-  GIT_TAG: '1.2.0'
+  GIT_TAG: '1.3.0'
 };
